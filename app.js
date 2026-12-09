@@ -1,0 +1,4 @@
+const tg=window.Telegram?.WebApp,statusEl=document.getElementById('status'),btn=document.getElementById('share'),country=document.getElementById('country'),phone=document.getElementById('phone');
+if(tg){tg.ready();tg.expand();tg.setHeaderColor?.('#ffffff');tg.setBackgroundColor?.('#ffffff');}
+country.addEventListener('change',()=>{phone.value=country.value+' ';phone.focus();});
+btn.addEventListener('click',()=>{if(!tg||typeof tg.requestContact!=='function'){statusEl.textContent='Open this page inside Telegram to use its native contact-sharing prompt.';return;}btn.disabled=true;statusEl.textContent='Waiting for your choice in Telegram…';tg.requestContact(shared=>{statusEl.textContent=shared?'Telegram reports that you shared your contact with the bot.':'You chose not to share your contact. Nothing was shared.';btn.disabled=false;});});
